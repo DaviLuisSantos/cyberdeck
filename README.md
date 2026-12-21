@@ -13,6 +13,12 @@ cd Cyberdeck
 dotnet run
 ```
 
+O código mostrado em cada vídeo fica em `exemplos/`, um arquivo por episódio. Para rodar um deles, da raiz do repo:
+
+```bash
+dotnet run exemplos/ep04-variavel.cs
+```
+
 ## Episódios
 
 | Ep. | Vídeo | O que entrou no deck |
@@ -20,3 +26,6 @@ dotnet run
 | 1 | [O que é programar, de verdade](https://youtu.be/7QjNabvuvyU) | (conceito) |
 | 2 | [Como o computador entende o seu código](https://youtu.be/nLxMULti6ts) | (conceito) |
 | 3 | Seu primeiro programa em C# | tela de boot |
+| 4 | O que é uma variável | ficha do netrunner (nome, nível, RAM) e o ataque que gasta RAM |
+| 5 | O que são tipos de dados | cada campo no tipo certo (temperatura, saldo, conectado) |
+| 6 | O que são operadores e como o código faz conta | painel de RAM (custo, sobra, uso, quantos cabem) |
