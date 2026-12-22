@@ -20,3 +20,4 @@ dotnet run
 | 1 | [O que é programar, de verdade](https://youtu.be/7QjNabvuvyU) | (conceito) |
 | 2 | [Como o computador entende o seu código](https://youtu.be/nLxMULti6ts) | (conceito) |
 | 3 | Seu primeiro programa em C# | tela de boot |
+| 4 | O que é uma variável em programação | ficha do deck: nome, nível e RAM em variáveis |
