@@ -3,20 +3,20 @@ Console.WriteLine("Cyberdeck v0.1 - aguardando instruções.");
 // Ep. 4 e 5: a ficha do netrunner, cada campo no tipo certo
 string nome = "V";
 int nivel = 1;
-int ram = 8;
+int energia = 8;
 double temperatura = 36.5;
 decimal saldo = 1500.75m;
 bool conectado = true;
 
 Console.WriteLine("Netrunner: " + nome);
 Console.WriteLine("Nível: " + nivel);
-Console.WriteLine("RAM: " + ram);
+Console.WriteLine("Energia: " + energia);
 Console.WriteLine("Temp: " + temperatura);
 Console.WriteLine("Saldo: " + saldo);
 Console.WriteLine("Online: " + conectado);
 
-// Ep. 6: painel de RAM antes do ataque
-int total = ram;
+// Ep. 6: painel de energia antes do ataque
+int total = energia;
 int ping = 1;
 int choque = 3;
 
@@ -30,9 +30,24 @@ Console.WriteLine("Livre: " + livre);
 Console.WriteLine("Uso: " + uso + "%");
 Console.WriteLine("Cabem: " + cabem);
 
-// Ep. 4: o ataque gasta RAM e sobe o nível
-ram = ram - custo;
+// Ep. 4: o ataque gasta Energia e sobe o nível
+energia = energia - custo;
 nivel = nivel + 1;
 
 Console.WriteLine("Nível: " + nivel);
-Console.WriteLine("RAM: " + ram);
+Console.WriteLine("Energia: " + energia);
+
+// Ep. 8: o deck lê o comando digitado (converte na entrada, depois só int)
+energia = total; // recarrega antes de ouvir o comando
+
+Console.Write("comando> ");
+string comando = (Console.ReadLine() ?? "").Trim().ToLower();
+
+Console.Write("quantos> ");
+bool entendi = int.TryParse(Console.ReadLine(), out int pedido);
+
+bool valido = entendi && pedido > 0;
+int quantos = Math.Clamp(pedido, 0, energia / ping);
+energia -= quantos * ping;
+
+Console.WriteLine($"{comando} x{quantos} | pedido ok: {valido} | energia: {energia}");

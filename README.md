@@ -29,3 +29,4 @@ dotnet run exemplos/ep04-variavel.cs
 | 4 | O que é uma variável | ficha do netrunner (nome, nível, RAM) e o ataque que gasta RAM |
 | 5 | O que são tipos de dados | cada campo no tipo certo (temperatura, saldo, conectado) |
 | 6 | O que são operadores e como o código faz conta | painel de RAM (custo, sobra, uso, quantos cabem) |
+| 8 | Lendo o que o usuário digita (e por que `Parse` quebra) | o deck lê o comando digitado |
