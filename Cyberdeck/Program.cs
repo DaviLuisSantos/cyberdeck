@@ -37,6 +37,13 @@ nivel = nivel + 1;
 Console.WriteLine("Nível: " + nivel);
 Console.WriteLine("Energia: " + energia);
 
+// Ep. 7: o terminal reconhece um comando digitado torto
+string entrada = "  SCAN   10.0.0.7  ";
+var vazios = StringSplitOptions.RemoveEmptyEntries;
+string[] partes = entrada.Trim().Split(' ', vazios);
+bool ehScan = partes[0].Equals("scan", StringComparison.OrdinalIgnoreCase);
+Console.WriteLine($"Scan: {ehScan} | Alvo: {partes[1]}");
+
 // Ep. 8: o deck lê o comando digitado (converte na entrada, depois só int)
 energia = total; // recarrega antes de ouvir o comando
 
