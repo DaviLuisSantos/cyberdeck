@@ -57,39 +57,69 @@ Console.WriteLine($"Scan: {ehScan} | Alvo: {partes[1]}");
 energia = total; // recarrega antes de ouvir o comando
 
 Console.Write("comando> ");
-string comando = (Console.ReadLine() ?? "").Trim().ToLower();
+string texto = (Console.ReadLine() ?? "").Trim().ToLower();
 
 Console.Write("quantos> ");
 bool entendi = int.TryParse(Console.ReadLine(), out int pedido);
 
-// Ep. 9: o deck decide o que fazer com o pedido
+// Ep. 9 e 10: o deck decide o que fazer com o pedido
 bool vulneravel = true;
 bool temIce = false; // ICE é o firewall do alvo
 
-bool desconhecido = comando != "ping" && comando != "scan";
+// Ep. 10: o texto vira Comando num lugar só
+Comando comando = texto switch
+{
+    "ping" => Comando.Ping,
+    "scan" => Comando.Scan,
+    "status" => Comando.Status,
+    "ajuda" or "?" => Comando.Ajuda,
+    _ => Comando.Desconhecido
+};
 
-if (desconhecido)
+switch (comando)
 {
-    Console.WriteLine("Comando desconhecido.");
+    case Comando.Ping when temIce:
+        Console.WriteLine("ICE detectado. Recuando.");
+        break;
+
+    case Comando.Ping:
+        if (!entendi || pedido <= 0)
+        {
+            Console.WriteLine("Pedido inválido.");
+        }
+        else if (vulneravel && pedido <= energia / ping)
+        {
+            energia = energia - pedido * ping;
+            Console.WriteLine($"Ataque feito. Energia: {energia}");
+        }
+        else
+        {
+            Console.WriteLine("Ataque cancelado.");
+        }
+        break;
+
+    case Comando.Scan:
+        Console.WriteLine($"Alvo vulnerável: {vulneravel}");
+        break;
+
+    case Comando.Status:
+        string faixa = energia switch
+        {
+            >= 5 => "cheia",
+            > 0 => "baixa",
+            _ => "vazia"
+        };
+        Console.WriteLine($"Energia: {energia} ({faixa})");
+        break;
+
+    case Comando.Ajuda:
+        Console.WriteLine("ping  scan  status  ajuda");
+        break;
+
+    default:
+        Console.WriteLine("Comando desconhecido.");
+        break;
 }
-else if (temIce)
-{
-    Console.WriteLine("ICE detectado. Recuando.");
-}
-else if (comando == "scan")
-{
-    Console.WriteLine($"Alvo vulnerável: {vulneravel}");
-}
-else if (!entendi || pedido <= 0)
-{
-    Console.WriteLine("Pedido inválido.");
-}
-else if (vulneravel && pedido <= energia / ping)
-{
-    energia = energia - pedido * ping;
-    Console.WriteLine($"Ataque feito. Energia: {energia}");
-}
-else
-{
-    Console.WriteLine("Ataque cancelado.");
-}
+
+// Os tipos ficam depois do código de topo
+enum Comando { Desconhecido, Ping, Scan, Status, Ajuda }
