@@ -42,3 +42,4 @@ A contagem de boots fica num volume, então sobrevive ao container apagado. `doc
 | 7 | O que é uma string e como o código trabalha com texto | o terminal reconhece comando digitado torto (limpar, comparar, montar) |
 | 8 | Lendo o que o usuário digita (e por que `Parse` quebra) | o deck lê o comando digitado |
 | 9 | Como o código toma decisões com `if` e `else` | o deck recusa pedido ruim, recua diante do ICE e só ataca quando pode |
+| 10 | Quando trocar o `if` pelo `switch` | `enum` dá nome aos comandos e o `switch` é o menu do deck |
