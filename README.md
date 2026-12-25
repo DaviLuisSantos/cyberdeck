@@ -31,3 +31,4 @@ dotnet run exemplos/ep04-variavel.cs
 | 6 | O que são operadores e como o código faz conta | painel de RAM (custo, sobra, uso, quantos cabem) |
 | 7 | O que é uma string e como o código trabalha com texto | o terminal reconhece comando digitado torto (limpar, comparar, montar) |
 | 8 | Lendo o que o usuário digita (e por que `Parse` quebra) | o deck lê o comando digitado |
+| 9 | Como o código toma decisões com `if` e `else` | o deck recusa pedido ruim, recua diante do ICE e só ataca quando pode |

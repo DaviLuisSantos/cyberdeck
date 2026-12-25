@@ -53,8 +53,34 @@ string comando = (Console.ReadLine() ?? "").Trim().ToLower();
 Console.Write("quantos> ");
 bool entendi = int.TryParse(Console.ReadLine(), out int pedido);
 
-bool valido = entendi && pedido > 0;
-int quantos = Math.Clamp(pedido, 0, energia / ping);
-energia -= quantos * ping;
+// Ep. 9: o deck decide o que fazer com o pedido
+bool vulneravel = true;
+bool temIce = false; // ICE é o firewall do alvo
 
-Console.WriteLine($"{comando} x{quantos} | pedido ok: {valido} | energia: {energia}");
+bool desconhecido = comando != "ping" && comando != "scan";
+
+if (desconhecido)
+{
+    Console.WriteLine("Comando desconhecido.");
+}
+else if (temIce)
+{
+    Console.WriteLine("ICE detectado. Recuando.");
+}
+else if (comando == "scan")
+{
+    Console.WriteLine($"Alvo vulnerável: {vulneravel}");
+}
+else if (!entendi || pedido <= 0)
+{
+    Console.WriteLine("Pedido inválido.");
+}
+else if (vulneravel && pedido <= energia / ping)
+{
+    energia = energia - pedido * ping;
+    Console.WriteLine($"Ataque feito. Energia: {energia}");
+}
+else
+{
+    Console.WriteLine("Ataque cancelado.");
+}
