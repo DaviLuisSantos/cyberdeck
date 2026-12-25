@@ -1,0 +1,8 @@
+services:
+  deck:
+    build: .
+    stdin_open: true
+    volumes:
+      - dados:/app/dados
+volumes:
+  dados:
