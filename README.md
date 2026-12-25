@@ -19,6 +19,16 @@ O código mostrado em cada vídeo fica em `exemplos/`, um arquivo por episódio.
 dotnet run exemplos/ep04-variavel.cs
 ```
 
+## Com Docker
+
+Código do vídeo avulso sobre Docker. Não precisa do SDK do .NET, só do Docker. De dentro de `Cyberdeck/`:
+
+```bash
+docker compose run --rm deck
+```
+
+A contagem de boots fica num volume, então sobrevive ao container apagado. `docker compose down -v` apaga o volume junto.
+
 ## Episódios
 
 | Ep. | Vídeo | O que entrou no deck |

@@ -1,5 +1,14 @@
 Console.WriteLine("Cyberdeck v0.1 - aguardando instruções.");
 
+// Avulso de Docker: conta os boots num arquivo
+Directory.CreateDirectory("dados");
+var log = "dados/boot.log";
+File.AppendAllText(log, "boot\n");
+int boots =
+    File.ReadAllLines(log).Length;
+Console.WriteLine(
+    $"Boot número {boots}");
+
 // Ep. 4 e 5: a ficha do netrunner, cada campo no tipo certo
 string nome = "V";
 int nivel = 1;
